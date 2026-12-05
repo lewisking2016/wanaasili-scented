@@ -1,0 +1,53 @@
+# WanaAsili (Scented KE) — Root .htaccess (Serves public_html/ automatically from repo root)
+
+Options -Indexes
+ServerSignature Off
+
+<FilesMatch "^\.(env|htaccess|git|gitignore)">
+  Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(sql|md|log|ini|bak|pdf)$">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Allow cPanel AutoSSL / Let's Encrypt verification
+  RewriteRule ^\.well-known/ - [L]
+
+  # Block direct web access to internal app/ and sql/ folders
+  RewriteRule ^public_html/(app|sql)/ - [F,L]
+
+  # Enforce HTTPS
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP_HOST} !^localhost [NC]
+  RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Map static assets, favicon, APIs, and one-time installer into public_html/
+  RewriteRule ^(assets/.+|favicon\.ico)$ public_html/$1 [L]
+  RewriteRule ^(api/.*\.php)$ public_html/$1 [L,QSA]
+  RewriteRule ^install_db\.php$ public_html/install_db.php [L,QSA]
+
+  # Route all storefront & admin pages through root index.php
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://unpkg.com 'unsafe-inline'; style-src 'self' https://fonts.googleapis.com https://unpkg.com 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://api.paystack.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+</IfModule>
+
+# php -- BEGIN cPanel-generated handler
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler
