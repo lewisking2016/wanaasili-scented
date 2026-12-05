@@ -16,23 +16,23 @@ $featured = $newArrivals[0] ?? null;
 require __DIR__ . '/../layouts/header.php';
 ?>
 
-<!-- 1. Full-Bleed Hero (ARUM 100dvh layout with subtle botanical radial glow) -->
+<!-- 1. Full-Bleed Hero (ARUM 100dvh layout with WanaAsili WebGL2 RibbonGlow) -->
 <section class="hero-section">
-  <svg class="hero-bg-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <radialGradient id="heroGlow1" cx="62%" cy="42%" r="52%">
-        <stop offset="0%" stop-color="#C89828" stop-opacity="0.28"/>
-        <stop offset="55%" stop-color="#55145F" stop-opacity="0.15"/>
-        <stop offset="100%" stop-color="#1C0A20" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="heroGlow2" cx="25%" cy="75%" r="45%">
-        <stop offset="0%" stop-color="#FDCAE0" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#1C0A20" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <rect width="1440" height="900" fill="url(#heroGlow1)"/>
-    <rect width="1440" height="900" fill="url(#heroGlow2)"/>
-  </svg>
+  <canvas
+    class="hero-bg-art"
+    style="opacity:1;"
+    data-ribbon-glow
+    data-bg="#1C0A20"
+    data-c1="#C89828"
+    data-c2="#FDCAE0"
+    data-speed="39"
+    data-size="139"
+    data-hover="119"
+    data-angle="-180"
+    data-reach="240"
+    aria-hidden="true"
+  ></canvas>
+  <script src="/assets/js/ribbon-glow.js" defer></script>
 
   <div class="container hero-inner">
     <div class="hero-copy">
