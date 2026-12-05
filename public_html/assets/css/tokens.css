@@ -1,0 +1,45 @@
+/* Hallmark · v2.0.0 · WanaAsili (Scented KE) · Clone of arum.framer.wiki adapted to client PDF tokens */
+/* Every color and font flows through :root tokens. Zero literal colors past this block. */
+
+:root {
+  /* WanaAsili Brand Palette (from wanaasili pdf.pdf) */
+  --wa-plum: #55145F;
+  --wa-plum-deep: #3B0C42;
+  --wa-gold: #BC7E02;
+  --wa-gold-bright: #C89828;
+  --wa-blush: #FEE2EF;
+  --wa-rose: #FDCAE0;
+
+  /* Editorial Surface & Ink Tokens (ARUM structure + WanaAsili palette) */
+  --bg-canvas: #FDF8FA;
+  --bg-surface: #FFFFFF;
+  --bg-surface-warm: #FFF9FB;
+  --bg-media: #FEE2EF;
+  --bg-media-alt: #F9D7E7;
+  --bg-dark-glass: rgba(28, 10, 32, 0.42);
+  --bg-overlay: rgba(28, 10, 32, 0.35);
+
+  --ink-primary: #1C0A20;
+  --ink-brand: #55145F;
+  --ink-inverse: #FFFFFF;
+  --ink-inverse-soft: rgba(254, 226, 239, 0.85);
+  --ink-muted: rgba(28, 10, 32, 0.60);
+  --ink-subtle: rgba(28, 10, 32, 0.42);
+
+  --border-hairline: rgba(85, 20, 95, 0.16);
+  --border-strong: rgba(85, 20, 95, 0.40);
+  --border-inverse: rgba(254, 226, 239, 0.45);
+  --shadow-float: 0 2px 12px rgba(28, 10, 32, 0.10), 0 1px 2px rgba(28, 10, 32, 0.06);
+
+  /* Typography */
+  --font-serif: "Hedvig Letters Serif", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* Motion & Layout */
+  --ease-editorial: cubic-bezier(0.44, 0, 0.56, 1);
+  --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --container-max: 1440px;
+  --gutter-desktop: 32px;
+  --gutter-mobile: 16px;
+  --header-h: 64px;
+}

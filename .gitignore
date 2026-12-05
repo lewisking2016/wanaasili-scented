@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+public_html/.env
+
+# cPanel Server-Managed Files (Keep untouched on cPanel, do not overwrite via git pull)
+public_html/.well-known/
+public_html/cgi-bin/
+public_html/.user.ini
+public_html/php.ini
+
+# User-uploaded product photos (keep .htaccess security rule)
+public_html/assets/images/products/uploads/*
+!public_html/assets/images/products/uploads/.htaccess
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Large source design PDF (logo already exported to public_html/assets/images/brand/)
+wanaasili  pdf.pdf
